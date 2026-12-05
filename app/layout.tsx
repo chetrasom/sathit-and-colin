@@ -68,11 +68,16 @@ const moul = Moul({
 //   description: "Digital Invitation templates",
 // };
 
+const TITLE = "Sathit & Colin Engagement Invitation";
+const DESCRIPTION =
+  "សូមគោរពអញ្ជើញ ឯកឧត្តម លោកជំទាវ អ្នកឧកញ៉ា ឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា អញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យ សិរីសួស្តីជ័យមង្គលក្នុងពិធីភ្ជាប់ពាក្យរបស់យើងខ្ញុំ";
+const SITE_URL = "https://sathit-colin.vercel.app";
+const THUMBNAIL = "/assets/thumbnail.png"; // public/assets/thumbnail.png
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sathit-colin.vercel.app/"),
-  title: "Sathit & Colin Engagement Invitation",
-  description:
-    "សូមគោរពអញ្ជើញ ឯកឧត្តម លោកជំទាវ អ្នកឧកញ៉ា ឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា អញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យ សិរីសួស្តីជ័យមង្គលក្នុងពិធីភ្ជាប់ពាក្យរបស់យើងខ្ញុំ",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     "E-Invitation Cambodia",
     "Cambodia Engagement Invitation",
@@ -98,18 +103,17 @@ export const metadata: Metadata = {
     noimageindex: true,
   },
   openGraph: {
-    title: "Sathit & Colin Engagement Invitation",
-    description:
-      "សូមគោរពអញ្ជើញ ឯកឧត្តម លោកជំទាវ អ្នកឧកញ៉ា ឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា អញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យ សិរីសួស្តីជ័យមង្គលក្នុងពិធីភ្ជាប់ពាក្យរបស់យើងខ្ញុំ",
-    url: "https://sathit-colin.vercel.app/",
-    siteName: "ពីធីភ្ជាប់ពាក្យ ខេង សាធីត និង សម កូលីន",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: "ពីធីភ្ជាប់ពាក្យ ខេង សាធីត និង សម កូលីន", // ← check the spelling
     images: [
       {
-        url: "/assets/thumbnail.webp", // public/assets/thumbnail.webp
+        url: THUMBNAIL,
         width: 1200,
         height: 630,
-        alt: "Sathit & Colin Engagement Invitation",
-        type: "image/webp",
+        alt: TITLE,
+        type: "image/png",
       },
     ],
     locale: "km_KH",
@@ -117,10 +121,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sathit & Colin Engagement Invitation",
-    description:
-      "សូមគោរពអញ្ជើញ ឯកឧត្តម លោកជំទាវ អ្នកឧកញ៉ា ឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា អញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យ សិរីសួស្តីជ័យមង្គលក្នុងពិធីភ្ជាប់ពាក្យរបស់យើងខ្ញុំ",
-    images: ["/assets/thumbnail.webp"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [THUMBNAIL],
   },
 };
 
