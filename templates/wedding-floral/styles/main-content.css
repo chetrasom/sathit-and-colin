@@ -1,0 +1,141 @@
+/* Main content: the stage unit variables and the keyframes.
+   Layout and colors are Tailwind classes in MainSections.tsx and MainContent.tsx. */
+
+/* 1cqw / 1cqh = 1% of the stage. It must be absolute inset-0 so it has a size. */
+.main-stage {
+    container: stage / size;
+    --stage-vw: 1cqw;
+    --stage-vh: 1cqh;
+}
+
+@keyframes mainSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes mainDecoInTop {
+    from {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes mainDecoInBottom {
+    from {
+        opacity: 0;
+        transform: translateY(100%);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes revealWord {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --arch-in-x and --arch-in-y set where the photo slides in from */
+@keyframes archPhotoIn {
+    from {
+        opacity: 0;
+        transform: translate3d(var(--arch-in-x, 0%), var(--arch-in-y, 0%), 0) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateZ(0) scale(1);
+    }
+}
+
+/* The path has pathLength="1", so dashoffset 1 to 0 draws it from start to end */
+@keyframes threadDraw {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Uses the "scale" property, so it does not clash with the translate classes */
+@keyframes threadDot {
+    from {
+        opacity: 0;
+        scale: 0;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+/* Duet: photos and ring pop in with a small overshoot */
+@keyframes duetBounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(14px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.04) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Gold foil text. Colors come from --foil-dark, --foil-mid, --foil-light.
+   It only moves the gradient (background-position), which is cheap to draw. */
+.tfx-foil .tfx-ink {
+    display: inline-block;
+    padding-block: 0.2em; /* room for the Khmer marks above and below */
+    background-image: linear-gradient(
+        100deg,
+        var(--foil-dark) 0%,
+        var(--foil-mid) 32%,
+        var(--foil-light) 50%,
+        var(--foil-mid) 68%,
+        var(--foil-dark) 100%
+    );
+    background-size: 250% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: tfxShimmer 8s ease-in-out var(--tfx-d, 6s) infinite;
+}
+
+    @keyframes tfxShimmer {
+    0%,
+    70% {
+        background-position: 100% 0;
+    }
+    100% {
+        background-position: 0% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tfx-foil .tfx-ink {
+        animation: none;
+    }
+}

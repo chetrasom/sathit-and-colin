@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@keyframes slideInFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(36px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-36px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes backdropFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-slide-next {
+  animation: slideInFromRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-prev {
+  animation: slideInFromLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-backdrop {
+  animation: backdropFadeIn 0.24s ease-out forwards;
+}

@@ -1,0 +1,60 @@
+/* =====================================================================
+    COVER (keyframes only)
+    Layout, colors, fonts and transitions are Tailwind classes in
+    CoverCopyExit.tsx and DecorationCover.tsx.
+    Imported in CoverCopyExit.tsx:  import "../styles/cover.css";
+===================================================================== */
+
+/* Header, logo and invite rows: fade up (used by IN_0, IN_200, IN_400) */
+@keyframes coverFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Guest plaque: pops in with a small bounce.
+   Uses the "scale" property (not "transform"), so it does not clash
+   with Tailwind's translate classes. */
+@keyframes coverFrameIn {
+    0% {
+        opacity: 0;
+        scale: 0.3 0.8;
+    }
+    50% {
+        opacity: 1;
+        scale: 1.02 1;
+    }
+    75% {
+        scale: 0.98 1;
+    }
+    100% {
+        opacity: 1;
+        scale: 1 1;
+    }
+}
+
+/* Guest name: drops in and settles */
+@keyframes coverBounceIn {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    30% {
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-2px);
+    }
+    75% {
+        transform: translateY(1px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

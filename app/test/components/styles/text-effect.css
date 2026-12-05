@@ -1,0 +1,125 @@
+/* =====================================================================
+   TEXT EFFECT: gold foil
+
+   <h2 className="tfx tfx--foil tfx--gold" data-tfx-lit="shimmer">
+     <span className="tfx-ink" style={{ "--tfx-sheen-delay": "750ms" }}>Text</span>
+   </h2>
+
+   data-tfx-lit="sheen"    one light sweep when the text appears
+   data-tfx-lit="shimmer"  the same sweep, then it repeats every 6s
+                           (set --tfx-shimmer-delay on .tfx-ink)
+===================================================================== */
+
+/* ---------- Gold palette ---------- */
+.tfx--gold {
+  --tfx-spec: #fff3c8;
+  --tfx-rim: #fbe29a;
+  --tfx-face: #efc762;
+  --tfx-mid: #e2ad45;
+  --tfx-low: #c1812a;
+  --tfx-deep: #7a4812;
+  --tfx-line: rgba(150, 96, 26, 0.8);
+  --tfx-glint: rgba(255, 250, 225, 0.95);
+  --tfx-shadow: rgba(92, 52, 8, 0.3);
+}
+
+/* ---------- Foil: vertical metal gradient + edge and depth ---------- */
+.tfx--foil {
+  --tfx-fill: linear-gradient(
+    180deg,
+    var(--tfx-low) 0%,
+    var(--tfx-mid) 22%,
+    var(--tfx-face) 33%,
+    var(--tfx-rim) 42%,
+    var(--tfx-face) 52%,
+    var(--tfx-mid) 62%,
+    var(--tfx-low) 74%,
+    var(--tfx-deep) 100%
+  );
+
+  /* Fallback first. A browser that can't read the line below keeps this one. */
+  filter: drop-shadow(0 0.5px 0 var(--tfx-line))
+    drop-shadow(0 0.75px 1px var(--tfx-shadow));
+
+  /* Edge and shadow that scale with the font size */
+  filter: drop-shadow(0 clamp(0.25px, 0.02em, 1px) 0 var(--tfx-line))
+    drop-shadow(
+      0 clamp(0px, 0.05em - 0.4px, 2px) clamp(0.3px, 0.06em - 0.3px, 2.5px)
+        var(--tfx-shadow)
+    );
+}
+
+/* ---------- The text: glint + grain + gold, clipped to the letters ---------- */
+.tfx .tfx-ink {
+  background-image:
+    /* 1. glint (this layer moves) */
+    linear-gradient(105deg, transparent 44%, var(--tfx-glint) 50%, transparent 56%),
+    /* 2. foil grain */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><filter id='l' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.13' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.97  0 0 0 0 0.86  1.3 0 0 0 -0.76'/></filter><filter id='d' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.13' numOctaves='2' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0 0.1  -0.9 0 0 0 0.3'/></filter><rect width='96' height='96' filter='url(%23l)'/><rect width='96' height='96' filter='url(%23d)'/></svg>"),
+    /* 3. gold gradient */
+    var(--tfx-fill);
+  background-size: 240% 100%, 96px 96px, 100% 100%;
+  background-position: 100% 0, 0 0, 0 0;
+  background-repeat: no-repeat, repeat, no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: clamp(0.2px, 0.03em - 0.35px, 0.7px) var(--tfx-line);
+  text-shadow: none;
+
+  /* Room above and below, so the Khmer marks are never cut */
+  padding: 0.35em 0.25em;
+  margin-inline: -0.25em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- Motion ---------- */
+.tfx[data-tfx-lit="sheen"] .tfx-ink {
+  animation: tfxSheen 1.2s linear var(--tfx-sheen-delay, 0ms) 1 both;
+}
+
+.tfx[data-tfx-lit="shimmer"] .tfx-ink {
+  animation:
+    tfxSheen 1.2s linear var(--tfx-sheen-delay, 0ms) 1 both,
+    tfxShimmer 6s linear var(--tfx-shimmer-delay, 0ms) infinite;
+}
+
+@keyframes tfxSheen {
+  from {
+    background-position: 100% 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 0% 0, 0 0, 0 0;
+  }
+}
+
+/* Sweeps in the first 20% (1.2s of 6s), then rests */
+@keyframes tfxShimmer {
+  0% {
+    background-position: 100% 0, 0 0, 0 0;
+  }
+  20%,
+  100% {
+    background-position: 0% 0, 0 0, 0 0;
+  }
+}
+
+/* ---------- Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tfx .tfx-ink {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .tfx {
+    filter: none;
+  }
+  .tfx .tfx-ink {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    -webkit-text-stroke: 0;
+    animation: none;
+  }
+}

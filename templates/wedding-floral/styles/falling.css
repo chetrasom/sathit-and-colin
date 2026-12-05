@@ -1,0 +1,37 @@
+/* Falling layer keyframes. Everything else is Tailwind in DecorationFalling.tsx. */
+
+.df-item {
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: dfFall var(--dur) linear var(--delay) infinite;
+}
+
+.df-sway {
+    animation: dfSway var(--sway-dur, 3s) ease-in-out infinite alternate;
+}
+
+/* cqh = % of the falling layer's height, so it works on any screen */
+@keyframes dfFall {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -12cqh, 0) rotate(0deg);
+    }
+    8%,
+    92% {
+        opacity: var(--o);
+    }
+    to {
+        opacity: 0;
+        transform: translate3d(var(--drift), 112cqh, 0) rotate(var(--spin));
+    }
+}
+
+/* Uses the "translate" property, so it does not clash with the fall above */
+@keyframes dfSway {
+    from {
+        translate: calc(var(--sway) * -1) 0;
+    }
+    to {
+        translate: var(--sway) 0;
+    }
+}
