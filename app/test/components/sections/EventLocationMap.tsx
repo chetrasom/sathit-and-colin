@@ -59,7 +59,7 @@ const KBACH_PATH =
 
 export default function EventLocationMap({
     title = "ទីតាំងកម្មវិធី",
-    venueAddress = "មជ្ឈមណ្ឌល​អាពាហ៍​ពិពាហ៍ សន្និបាត និង​ពិព័រណ៍​ ឌឹព្រីមៀរសែនសុខ (អាគារ A) រាជធានីភ្នំពេញ។",
+    venueAddress = "គេហដ្ឋានកូនស្រី រាជធានីភ្នំពេញ។",
     latitude = 11.6002191,
     longitude = 104.8829263,
     buttonLabel = "មើលក្នុង Google Map",
