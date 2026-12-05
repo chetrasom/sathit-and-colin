@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     icon: [
       {
         url: "/assets/favicon.webp",
-        type: "image/png",
+        type: "image/webp",
         sizes: "32x32",
       },
     ],
@@ -105,10 +105,11 @@ export const metadata: Metadata = {
     siteName: "ពីធីភ្ជាប់ពាក្យ ខេង សាធីត និង សម កូលីន",
     images: [
       {
-        url: "/assets/thumbnail.webp", // must exist at public/assets/thumbnail1.png
+        url: "/assets/thumbnail.webp", // public/assets/thumbnail.webp
         width: 1200,
         height: 630,
         alt: "Sathit & Colin Engagement Invitation",
+        type: "image/webp",
       },
     ],
     locale: "km_KH",
