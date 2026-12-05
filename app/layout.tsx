@@ -69,7 +69,7 @@ const moul = Moul({
 // };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dolphin-printing-invitation.vercel.app"),
+  metadataBase: new URL("https://sathit-colin.vercel.app/"),
   title: "Sathit & Colin Engagement Invitation",
   description:
     "សូមគោរពអញ្ជើញ ឯកឧត្តម លោកជំទាវ អ្នកឧកញ៉ា ឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា អញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យ សិរីសួស្តីជ័យមង្គលក្នុងពិធីភ្ជាប់ពាក្យរបស់យើងខ្ញុំ",
@@ -101,8 +101,8 @@ export const metadata: Metadata = {
     title: "Sathit & Colin Engagement Invitation",
     description:
       "សូមគោរពអញ្ជើញ ឯកឧត្តម លោកជំទាវ អ្នកឧកញ៉ា ឧកញ៉ា លោក លោកស្រី អ្នកនាង កញ្ញា អញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យ សិរីសួស្តីជ័យមង្គលក្នុងពិធីភ្ជាប់ពាក្យរបស់យើងខ្ញុំ",
-    url: "https://dolphin-printing-invitation.vercel.app/dolphin_printing/168",
-    siteName: "Dolphin_Printing",
+    url: "https://sathit-colin.vercel.app/",
+    siteName: "ពីធីភ្ជាប់ពាក្យ ខេង សាធីត និង សម កូលីន",
     images: [
       {
         url: "/assets/thumbnail.webp", // must exist at public/assets/thumbnail1.png
